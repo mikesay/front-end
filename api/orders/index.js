@@ -40,7 +40,7 @@
     });
   });
 
-  app.get("/orders/*", function (req, res, next) {
+  app.get("/orders/{*path}", function (req, res, next) {
     var url = endpoints.ordersUrl + req.url.toString();
     request.get(url).pipe(res);
   });
